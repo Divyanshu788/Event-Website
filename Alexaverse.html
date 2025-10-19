@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlexaVerse 2025 - The Future of Voice AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(240, 147, 251, 0.3) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .date {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            opacity: 0.95;
+        }
+
+        .hero .location {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgb(243, 232, 232);
+            color: #081758;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Overview Section */
+        .overview {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 50%, #fff5f7 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .overview-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(102,126,234,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Schedule Section */
+        .schedule {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #c3cfe2 100%);
+            padding: 100px 20px;
+            position: relative;
+        }
+        
+        .schedule::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.3) 0%, transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 30%);
+            pointer-events: none;
+        }
+
+        .schedule-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .schedule-day {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .day-title {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .schedule-item {
+            display: flex;
+            gap: 30px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            background: #f9fafb;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-item:hover {
+            background: #f0f4ff;
+            transform: translateX(5px);
+        }
+
+        .schedule-time {
+            font-weight: 700;
+            color: #667eea;
+            min-width: 100px;
+            font-size: 1.1rem;
+        }
+
+        .schedule-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .schedule-details .speaker {
+            color: #764ba2;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .schedule-details p {
+            color: #666;
+        }
+
+        /* Registration Form */
+        .registration {
+            padding: 100px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ffecd2 100%);
+            position: relative;
+        }
+        
+        .registration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        .footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 15px;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .date {
+                font-size: 1.2rem;
+            }
+
+            .schedule-item {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .schedule-time {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AlexaVerse 2025</h1>
+            <p class="date">June 15-17, 2025</p>
+            <p class="location">📍 San Francisco Convention Center</p>
+            <p style="margin: 30px 0; font-size: 1.2rem;">Where Voice AI Meets Innovation</p>
+            <a href="#registration" class="cta-button">Register Now</a>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section class="overview">
+        <h2 class="section-title">Event Overview</h2>
+        <p style="text-align: center; font-size: 1.2rem; color: #666; max-width: 800px; margin: 0 auto 40px;">
+            Join us for three days of groundbreaking insights, hands-on workshops, and networking opportunities at the premier voice AI conference.
+        </p>
+        <div class="overview-content">
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3>Expert Speakers</h3>
+                <p>Learn from industry leaders, AI researchers, and innovators shaping the future of voice technology.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛠️</div>
+                <h3>Hands-on Workshops</h3>
+                <p>Build real-world voice applications with guided sessions from experienced developers.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Networking</h3>
+                <p>Connect with 2,000+ attendees including developers, designers, and business leaders.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Product Launches</h3>
+                <p>Be the first to see cutting-edge voice AI products and features unveiled live.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Hackathon</h3>
+                <p>Compete for $50,000 in prizes by building innovative voice-powered solutions.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Certification</h3>
+                <p>Earn official credentials in voice AI development and conversation design.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule">
+        <h2 class="section-title">Event Schedule</h2>
+        <div class="schedule-container">
+            <div class="schedule-day">
+                <h3 class="day-title">Day 1 - June 15</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">9:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Opening Keynote</h4>
+                        <p class="speaker">Dr. Sarah Chen, Chief AI Scientist</p>
+                        <p>The Future of Conversational AI: Where We're Headed</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">11:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Workshop: Building Your First Voice App</h4>
+                        <p class="speaker">Alex Rivera, Lead Developer</p>
+                        <p>Hands-on session for beginners to create a functional voice application</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">2:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Panel: Ethics in Voice AI</h4>
+                        <p class="speaker">Various Industry Leaders</p>
+                        <p>Discussing privacy, bias, and responsible AI development</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">4:30 PM</div>
+                    <div class="schedule-details">
+                        <h4>Networking Reception</h4>
+                        <p>Connect with fellow attendees and speakers over refreshments</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-day">
+                <h3 class="day-title">Day 2 - June 16</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">9:30 AM</div>
+                    <div class="schedule-details">
+                        <h4>Advanced NLP Techniques</h4>
+                        <p class="speaker">Prof. Michael Zhang, Stanford University</p>
+                        <p>Deep dive into natural language processing for voice interfaces</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">12:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Product Showcase</h4>
+                        <p>Live demonstrations of the latest voice AI innovations</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">2:30 PM</div>
+                    <div class="schedule-details">
+                        <h4>Hackathon Begins</h4>
+                        <p>24-hour coding marathon starts - build the next big thing!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="schedule-day">
+                <h3 class="day-title">Day 3 - June 17</h3>
+                <div class="schedule-item">
+                    <div class="schedule-time">10:00 AM</div>
+                    <div class="schedule-details">
+                        <h4>Voice Commerce Revolution</h4>
+                        <p class="speaker">Jennifer Patel, E-commerce Director</p>
+                        <p>How voice is transforming online shopping experiences</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">2:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Hackathon Finals & Awards</h4>
+                        <p>Top teams present their projects and winners announced</p>
+                    </div>
+                </div>
+                <div class="schedule-item">
+                    <div class="schedule-time">4:00 PM</div>
+                    <div class="schedule-details">
+                        <h4>Closing Keynote</h4>
+                        <p class="speaker">David Kumar, CEO VoiceTech Inc.</p>
+                        <p>The Road Ahead: Vision for Voice AI in 2030</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration" id="registration">
+        <h2 class="section-title">Register Now</h2>
+        <form>
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="company">Company / Organization</label>
+                <input type="text" id="company" name="company">
+            </div>
+            <div class="form-group">
+                <label for="role">Your Role *</label>
+                <select id="role" name="role" required>
+                    <option value="">Select your role</option>
+                    <option value="developer">Developer</option>
+                    <option value="designer">Designer</option>
+                    <option value="product-manager">Product Manager</option>
+                    <option value="researcher">Researcher</option>
+                    <option value="executive">Executive</option>
+                    <option value="student">Student</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ticketType">Ticket Type *</label>
+                <select id="ticketType" name="ticketType" required>
+                    <option value="">Select ticket type</option>
+                    <option value="early-bird">Early Bird - $299</option>
+                    <option value="standard">Standard - $399</option>
+                    <option value="vip">VIP All-Access - $699</option>
+                    <option value="student">Student - $149</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="interests">What are you most interested in?</label>
+                <textarea id="interests" name="interests" placeholder="E.g., workshops, networking, specific speakers..."></textarea>
+            </div>
+            <button type="submit" class="submit-button">Complete Registration</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 AlexaVerse. All rights reserved.</p>
+        <p>📧 info@alexaverse.com | 📞 +919675556789</p>
+        <div class="social-links">
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+        </div>
+    </footer>
+</body>
+</html>
